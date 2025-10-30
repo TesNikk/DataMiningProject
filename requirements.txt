@@ -1,0 +1,59 @@
+# ===================================================================
+# Data Mining Project - Python Dependencies
+# ===================================================================
+
+# Core Data Science Libraries
+pandas>=1.5.0
+numpy>=1.21.0
+matplotlib>=3.5.0
+seaborn>=0.11.0
+
+# Machine Learning Libraries
+scikit-learn>=1.1.0
+scipy>=1.9.0
+
+# Association Rule Mining
+mlxtend>=0.21.0
+
+# Jupyter Notebook
+jupyter>=1.0.0
+jupyterlab>=3.4.0
+notebook>=6.4.0
+
+# Data Visualization Enhancement
+plotly>=5.10.0
+bokeh>=2.4.0
+
+# Statistical Analysis
+statsmodels>=0.13.0
+
+# Progress Bars
+tqdm>=4.64.0
+
+# Utility Libraries
+warnings
+os
+sys
+
+# Optional: Advanced ML Libraries
+# xgboost>=1.6.0
+# lightgbm>=3.3.0
+# catboost>=1.0.0
+
+# Optional: Deep Learning (uncomment if needed)
+# tensorflow>=2.9.0
+# torch>=1.12.0
+# torchvision>=0.13.0
+
+# Optional: Big Data Processing (uncomment if needed)
+# pyspark>=3.3.0
+# dask>=2022.7.0
+
+# Development and Testing
+pytest>=7.1.0
+black>=22.6.0
+flake8>=5.0.0
+
+# Documentation
+sphinx>=5.1.0
+nbsphinx>=0.8.0

@@ -1,0 +1,519 @@
+# ===================================================================
+# Data Mining Project - Git Ignore Configuration
+# ===================================================================
+
+# ===================================================================
+# LaTeX Generated Files (Exclude all except .tex and .pdf)
+# ===================================================================
+
+# LaTeX auxiliary files
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+
+# LaTeX intermediate files
+*.dvi
+*.xdv
+*-converted-to.*
+
+# LaTeX bibliography files
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+# LaTeX build files
+*.fdb_latexmk
+*.fls
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+
+# LaTeX editor backup files
+*~
+*.backup
+*.swp
+*.tmp
+
+# LaTeX glossaries
+*.acn
+*.acr
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.lzo
+*.lzs
+
+# LaTeX nomenclature
+*.nlg
+*.nlo
+*.nls
+
+# LaTeX algorithms
+*.alg
+*.loa
+
+# LaTeX theorems
+*.thm
+
+# LaTeX endnotes
+*.ent
+
+# LaTeX fixme
+*.fxp
+*.fxv
+
+# LaTeX todonotes
+*.tdo
+
+# LaTeX easy-todo
+*.lod
+
+# LaTeX xcolor
+*.xcp
+
+# LaTeX pax
+*.pax
+
+# LaTeX pdfpages
+*.figlist
+*.makefile
+*.figlist.bak
+
+# LaTeX endfloat
+*.ttt
+*.fff
+
+# LaTeX sagetex
+*.sagetex.sage
+*.sagetex.py
+*.sagetex.scmd
+
+# LaTeX scrwfile
+*.wrt
+
+# LaTeX sympy
+*.upa
+*.upb
+
+# LaTeX pythontex
+*.pytxcode
+pythontex-files-*/
+
+# LaTeX tcolorbox
+*.tcbtemp
+
+# LaTeX tikz
+*.auxlock
+
+# LaTeX achemso
+acs-*.bib
+
+# LaTeX chktex
+*.pre
+
+# LaTeX BibTeX
+*.bib.bak
+*.bib.sav
+
+# LaTeX latexindent
+indent.log
+
+# ===================================================================
+# Python Files
+# ===================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# poetry
+poetry.lock
+
+# pdm
+.pdm.toml
+.pdm-python
+.pdm-build/
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# PyCharm
+.idea/
+
+# ===================================================================
+# Jupyter Notebook Files
+# ===================================================================
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Jupyter Lab settings
+.jupyter/
+.local/
+
+# ===================================================================
+# Data Science & Machine Learning
+# ===================================================================
+
+# Model files
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+
+# Large data files (uncomment if needed)
+# *.csv
+# *.json
+# *.parquet
+# *.feather
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# TensorBoard logs
+logs/
+tensorboard_logs/
+
+# Weights & Biases
+wandb/
+
+# ===================================================================
+# Operating System Files
+# ===================================================================
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ===================================================================
+# IDE and Editor Files
+# ===================================================================
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+.history/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Atom
+.atom/
+
+# Vim
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# ===================================================================
+# Version Control
+# ===================================================================
+
+# Git
+.git/
+*.orig
+*.rej
+
+# SVN
+.svn/
+
+# Mercurial
+.hg/
+.hgignore
+
+# ===================================================================
+# Backup and Temporary Files
+# ===================================================================
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+*.save
+*~
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+.temp/
+
+# Log files
+*.log
+logs/
+
+# ===================================================================
+# Project Specific Files
+# ===================================================================
+
+# Exclude backup reports but keep main files
+report_backup.*
+*_backup.*
+
+# Exclude temporary analysis files
+temp_*
+scratch_*
+test_*
+
+# Exclude sensitive configuration files
+config.json
+secrets.json
+.env.local
+.env.production
+
+# Exclude large output files that can be regenerated
+output/
+results/
+exports/
+
+# ===================================================================
+# Assets and Media (Keep only essential ones)
+# ===================================================================
+
+# Exclude large media files if not essential
+# *.png
+# *.jpg
+# *.jpeg
+# *.gif
+# *.svg
+
+# Exclude video files
+*.mp4
+*.avi
+*.mkv
+*.mov
+
+# Exclude audio files
+*.mp3
+*.wav
+*.flac
+
+# ===================================================================
+# Documentation Build Files
+# ===================================================================
+
+# Sphinx build
+_build/
+_static/
+_templates/
+
+# MkDocs
+site/
+
+# GitBook
+_book/
+
+# ===================================================================
+# Package Manager Files
+# ===================================================================
+
+# npm
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Conda
+.conda/
+
+# ===================================================================
+# Cloud and Deployment Files
+# ===================================================================
+
+# Docker
+.dockerignore
+Dockerfile.bak
+docker-compose.override.yml
+
+# Kubernetes
+*.kubeconfig
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# ===================================================================
+# END OF GITIGNORE
+# ===================================================================

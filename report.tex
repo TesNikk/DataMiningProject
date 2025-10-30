@@ -1,0 +1,1485 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{fontenc}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{textcomp}
+\usepackage{subfig}
+
+
+% Define colors
+\definecolor{ruetblue}{RGB}{26, 35, 126}
+\definecolor{ruetgray}{RGB}{128, 128, 128}
+\definecolor{lightgray}{RGB}{245, 245, 245}
+\definecolor{darkgray}{RGB}{64, 64, 64}
+\definecolor{accentblue}{RGB}{41, 128, 185}
+\definecolor{emerald}{RGB}{46, 204, 113}
+\definecolor{orange}{RGB}{230, 126, 34}
+\definecolor{purple}{RGB}{142, 68, 173}
+\definecolor{lightblue}{RGB}{174, 214, 241}
+\definecolor{lightorange}{RGB}{253, 227, 212}
+\definecolor{lightgreen}{RGB}{212, 239, 223}
+\definecolor{lightpurple}{RGB}{234, 209, 220}
+
+% Section styling with colors
+\titleformat{\section}
+{\Large\bfseries\color{ruetblue}}
+{\thesection}{1em}{}
+
+\titleformat{\subsection}
+{\large\bfseries\color{accentblue}}
+{\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+{\normalsize\bfseries\color{accentblue}}
+{\thesubsubsection}{1em}{}
+
+% Python code styling
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    commentstyle=\color{emerald},
+    keywordstyle=\color{accentblue}\bfseries,
+    numberstyle=\tiny\color{ruetgray},
+    stringstyle=\color{orange},
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{accentblue},
+    backgroundcolor=\color{lightblue!20}
+}
+
+\lstset{style=pythonstyle}
+
+% Custom title page
+\makeatletter
+\def\maketitle{%
+  \thispagestyle{empty}%
+  \vfill
+  \begin{center}\leavevmode
+    \normalfont
+    % Logo
+    \includegraphics[width=0.25\textwidth]{RUET_logo.jpeg}\\[1.5cm]
+    
+    % University name with elegant styling
+    {\Large\bfseries\color{ruetblue}
+    RAJSHAHI UNIVERSITY OF ENGINEERING \& TECHNOLOGY\\[0.3cm]}
+    {\large\bfseries\color{black}
+    DEPARTMENT OF COMPUTER SCIENCE \& ENGINEERING\\[1.5cm]}
+    
+    % Project title box
+    \begin{tcolorbox}[
+      colback=lightgray,
+      colframe=ruetblue,
+      boxrule=2pt,
+      arc=3mm,
+      left=10pt,
+      right=10pt,
+      top=15pt,
+      bottom=15pt,
+      width=0.8\textwidth
+    ]
+    {\LARGE\bfseries\color{darkgray}\centering
+    Data Mining Sessional Project}
+    \end{tcolorbox}
+    
+    \vspace{1cm}
+    
+    % Course details
+    {\large\color{black}
+    \textbf{Course Code:} CSE 4120\\[0.3cm]
+    \textbf{Course Name:} Data Mining Sessional\\[1.5cm]}
+    
+    % Submitted by section
+    \begin{minipage}{0.45\textwidth}
+      \begin{tcolorbox}[
+        colback=white,
+        colframe=ruetblue,
+        boxrule=1pt,
+        arc=2mm,
+        left=8pt,
+        right=8pt,
+        top=10pt,
+        bottom=10pt
+      ]
+      {\large\bfseries\color{ruetblue}\centering SUBMITTED BY}\\[0.5cm]
+      {\normalsize\color{black}
+      \textbf{Name:} Nahid Niyaz Shovon\\[0.3cm]
+      \textbf{Roll:} 2003008\\[0.3cm]
+      \textbf{Section:} A}
+      \end{tcolorbox}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+      \begin{tcolorbox}[
+        colback=white,
+        colframe=ruetblue,
+        boxrule=1pt,
+        arc=2mm,
+        left=8pt,
+        right=8pt,
+        top=10pt,
+        bottom=10pt
+      ]
+      {\large\bfseries\color{ruetblue}\centering SUBMITTED TO}\\[0.5cm]
+      {\normalsize\color{black}
+      \textbf{A. F. M. Minhazur Rahman}\\[0.2cm]
+      Assistant Professor\\[0.2cm]
+      Department of CSE\\[0.2cm]
+      RUET}
+      \end{tcolorbox}
+    \end{minipage}
+    
+    \vspace{1.5cm}
+    
+    % Submission date
+    {\large\color{black}
+    \textbf{Submission Date:} \today}
+    
+  \end{center}\vfill
+  \newpage
+}
+\makeatother
+
+% Start document
+\begin{document}
+
+\maketitle
+
+% Table of Contents
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+\subsection{Motivation and Dataset Selection}
+
+The expansion of health monitoring technologies and the growing awareness of lifestyle-related health issues have created unprecedented opportunities for data-driven health analytics. Sleep disorders, affecting millions globally, represent a critical public health challenge that requires sophisticated analytical approaches for early detection and intervention. This comprehensive data mining project explores the intersection of machine learning and health informatics through the analysis of two distinct yet complementary datasets.
+
+\begin{tcolorbox}[
+  colback=lightblue,
+  colframe=accentblue,
+  boxrule=2pt,
+  arc=3mm,
+  left=10pt,
+  right=10pt,
+  top=12pt,
+  bottom=12pt,
+  fonttitle=\bfseries\color{white},
+  title=Key Insight,
+  coltitle=accentblue
+]
+\textbf{\color{darkgray}The integration of sleep health analytics with consumer behavior patterns provides a holistic view of data mining applications, demonstrating how similar methodologies can address diverse real-world challenges across healthcare and business domains.}
+\end{tcolorbox}
+
+Our research utilizes two carefully selected datasets: the Sleep Health and Lifestyle Dataset for classification and clustering analysis, and the Coffee Shop Transactions Dataset for association rule mining and market basket analysis. This dual-dataset approach allows for comprehensive exploration of various data mining techniques while addressing both healthcare analytics and business intelligence applications.
+
+\subsection{Dataset Characteristics}
+
+\subsubsection{Sleep Disorder Diagnosis Dataset}
+
+The Sleep Health and Lifestyle Dataset contains 374 rows and 13 columns, capturing comprehensive details about sleep patterns, lifestyle habits, and related health indicators. This dataset was specifically designed to support research and educational projects in health analytics, data science, and machine learning applications.
+
+\begin{tcolorbox}[
+  colback=lightgreen,
+  colframe=emerald,
+  boxrule=2pt,
+  arc=3mm,
+  left=10pt,
+  right=10pt,
+  top=12pt,
+  bottom=12pt,
+  fonttitle=\bfseries\color{white},
+  title=Dataset Overview,
+  coltitle=emerald
+]
+\textbf{\color{darkgray}Sleep Health Dataset Features:}
+\begin{itemize}
+\item \textbf{\color{emerald}Sleep Metrics:} Provides both duration and subjective quality of sleep measurements
+\item \textbf{\color{emerald}Lifestyle Factors:} Includes physical activity levels, stress indicators, and BMI categories
+\item \textbf{\color{emerald}Cardiovascular Health:} Covers blood pressure readings and resting heart rate data
+\item \textbf{\color{emerald}Disorder Labels:} Enables exploration of conditions including Insomnia and Sleep Apnea
+\end{itemize}
+\end{tcolorbox}
+
+The sleep disorder classification system encompasses three primary categories:
+\begin{itemize}
+\item \textbf{None:} No sleep disorder identified in the individual
+\item \textbf{Insomnia:} Characterized by difficulty falling or staying asleep, resulting in poor sleep quality and daytime impairment
+\item \textbf{Sleep Apnea:} Involves breathing interruptions during sleep that may cause serious long-term health risks
+\end{itemize}
+
+\subsubsection{Coffee Shop Transactions Dataset}
+
+The Coffee Shop Transactions Dataset represents a synthetically generated collection of 1000 customer transactions from a coffee shop environment. Each transaction is uniquely identified and contains binary indicators for product purchases, making it ideal for association rule mining and market basket analysis.
+
+\begin{tcolorbox}[
+  colback=lightorange,
+  colframe=orange,
+  boxrule=2pt,
+  arc=3mm,
+  left=10pt,
+  right=10pt,
+  top=12pt,
+  bottom=12pt,
+  fonttitle=\bfseries\color{white},
+  title=Business Applications,
+  coltitle=orange
+]
+\textbf{\color{darkgray}Coffee Shop Analytics:}
+\begin{itemize}
+\item \textbf{\color{orange}Market Basket Analysis:} Discovery of purchasing patterns and customer behavior
+\item \textbf{\color{orange}Strategic Marketing:} Development of targeted promotional strategies
+\item \textbf{\color{orange}Inventory Optimization:} Enhancement of product offerings and stock management
+\item \textbf{\color{orange}Cross-selling Opportunities:} Identification of frequent purchase combinations
+\end{itemize}
+\end{tcolorbox}
+
+This transactional dataset facilitates the exploration of association rules, enabling the identification of products frequently purchased together and providing insights into customer preferences and shopping behaviors.
+
+\subsection{Lab Objectives and Task Overview}
+
+This comprehensive laboratory experience spans six critical tasks in the data mining pipeline, each designed to build upon previous knowledge while introducing advanced concepts and methodologies:
+
+\begin{tcolorbox}[
+  colback=lightpurple,
+  colframe=purple,
+  boxrule=2pt,
+  arc=3mm,
+  left=10pt,
+  right=10pt,
+  top=12pt,
+  bottom=12pt,
+  fonttitle=\bfseries\color{white},
+  title=Critical Pipeline Insight,
+  coltitle=purple
+]
+\textbf{\color{darkgray}Data Quality Foundation:} Understanding data structure and quality early in the pipeline is crucial for identifying appropriate machine learning approaches and preventing costly modeling errors. Each analytical step builds upon the previous, creating a robust and comprehensive framework for data-driven decision making.
+\end{tcolorbox}
+
+\subsubsection{Lab 1 - Dataset Analysis}
+\textbf{Objective:} Understanding data structure, dimensions, and classification problem formulation. This foundational step involves comprehensive data exploration, identifying data types, detecting potential issues, and determining the most appropriate machine learning approach before investing significant time in model development.
+
+\subsubsection{Lab 2 - Exploratory Data Analysis}
+\textbf{Objective:} Developing comprehensive visualizations, detecting underlying patterns, and computing statistical correlations. EDA reveals hidden relationships, distributional characteristics, and anomalies that guide informed feature selection and optimal model choice. Without thorough data understanding, we risk building inappropriate or suboptimal models.
+
+\subsubsection{Lab 3 - Data Preprocessing}
+\textbf{Objective:} Implementing robust data cleaning procedures including handling missing values, outlier detection and treatment, categorical encoding, feature scaling, and similarity measure computation. Effective preprocessing is essential because machine learning algorithms cannot directly handle missing data or categorical variables, and unscaled features can introduce bias in distance-based methods.
+
+\subsubsection{Lab 4 - Classification}
+\textbf{Objective:} Building and evaluating Decision Tree models using both entropy and Gini impurity criteria. Classification analysis transforms our data understanding into actionable predictive capabilities, allowing automated categorization of sleep disorders. Comparing different splitting criteria enables selection of the optimal decision-making strategy for our specific problem domain.
+
+\subsubsection{Lab 5 - Clustering}
+\textbf{Objective:} Applying k-Means and hierarchical clustering algorithms to discover natural data groupings. Clustering analysis uncovers hidden patterns and segments without predefined labels, validating our classification approach and revealing underlying data structures that might inform healthcare interventions or business strategies.
+
+\subsubsection{Lab 6 - Mining Frequent Itemsets and Association Rules}
+\textbf{Objective:} Implementing association rule mining techniques to uncover interesting relationships between variables in the Coffee Shop Transactions Dataset. This involves generating frequent itemsets and deriving association rules to inform marketing strategies and product placements.
+
+\begin{tcolorbox}[
+  colback=lightblue,
+  colframe=accentblue,
+  boxrule=2pt,
+  arc=3mm,
+  left=10pt,
+  right=10pt,
+  top=12pt,
+  bottom=12pt,
+  fonttitle=\bfseries\color{white},
+  title=Integration Philosophy,
+  coltitle=accentblue
+]
+\textbf{\color{darkgray}Methodological Synergy:} This multi-faceted approach demonstrates the interconnected nature of data mining techniques, where insights from unsupervised learning (clustering) can validate and enhance supervised learning (classification) results, creating a comprehensive analytical framework for complex real-world problems.
+\end{tcolorbox}
+
+The integration of these diverse methodologies across healthcare and business domains illustrates the versatility and power of modern data mining techniques in extracting actionable insights from complex datasets.
+
+\section{Dataset Deep Dive}
+
+\subsection{Attribute Breakdown}
+
+This section provides a comprehensive analysis of the dataset features and characteristics for both primary datasets utilized in this study.
+
+\subsubsection{Sleep Health and Lifestyle Dataset Features}
+
+The Sleep Health and Lifestyle Dataset comprises 13 distinct attributes that capture various aspects of individual health, lifestyle, and sleep patterns. Each attribute plays a crucial role in understanding the relationship between lifestyle factors and sleep disorders.
+
+\begin{tcolorbox}[
+  colback=lightblue,
+  colframe=accentblue,
+  boxrule=2pt,
+  arc=3mm,
+  left=10pt,
+  right=10pt,
+  top=12pt,
+  bottom=12pt,
+  fonttitle=\bfseries\color{white},
+  title=Dataset Features Overview,
+  coltitle=accentblue
+]
+\textbf{\color{darkgray}Complete attribute breakdown with detailed descriptions for comprehensive data understanding and analysis planning.}
+\end{tcolorbox}
+
+\begin{longtable}{>{\bfseries}p{4cm}p{10cm}}
+\toprule
+\textbf{\color{accentblue}Column} & \textbf{\color{accentblue}Description} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{c}%
+{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+\toprule
+\textbf{\color{accentblue}Column} & \textbf{\color{accentblue}Description} \\
+\midrule
+\endhead
+
+\midrule \multicolumn{2}{r}{{Continued on next page}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Person ID & Unique identifier for each individual in the dataset, ensuring data integrity and enabling record linkage. \\
+\midrule
+
+Gender & Biological gender classification of the participant (Male/Female), essential for demographic analysis and gender-specific health pattern identification. \\
+\midrule
+
+Age & Chronological age measured in years, critical for age-related health trend analysis and life-stage-specific sleep pattern investigation. \\
+\midrule
+
+Occupation & Professional category or job classification, important for understanding work-related stress factors and occupational health impacts on sleep quality. \\
+\midrule
+
+Sleep Duration (hours) & Quantitative measurement of daily sleep duration in hours, fundamental metric for assessing sleep adequacy and identifying sleep deprivation patterns. \\
+\midrule
+
+Quality of Sleep (1–10) & Subjective sleep quality assessment using a 10-point Likert scale, where 1 represents poor sleep quality and 10 indicates excellent sleep quality. \\
+\midrule
+
+Physical Activity Level (minutes/day) & Daily physical activity duration measured in minutes, crucial for understanding the relationship between exercise and sleep quality. \\
+\midrule
+
+Stress Level (1–10) & Subjective stress assessment using a 10-point scale, where 1 indicates low stress and 10 represents high stress levels, important for stress-sleep correlation analysis. \\
+\midrule
+
+BMI Category & Body Mass Index classification into standard categories (Underweight, Normal, Overweight), essential for health status assessment and obesity-related sleep disorder analysis. \\
+\midrule
+
+Blood Pressure (systolic/diastolic) & Cardiovascular health indicator measured in mmHg, formatted as systolic/diastolic pressure, critical for identifying hypertension-related sleep issues. \\
+\midrule
+
+Heart Rate (bpm) & Resting heart rate measurement in beats per minute, important cardiovascular health indicator that correlates with sleep quality and overall fitness. \\
+\midrule
+
+Daily Steps & Quantitative measure of daily physical activity through step counting, supplementary activity metric for comprehensive lifestyle assessment. \\
+\midrule
+
+Sleep Disorder & Target variable indicating presence and type of sleep disorder: None (no disorder), Insomnia (difficulty falling/staying asleep), or Sleep Apnea (breathing interruptions during sleep). \\
+
+\end{longtable}
+
+\subsubsection{Coffee Shop Transactions Dataset Characteristics}
+
+The Coffee Shop Transactions Dataset represents a comprehensive collection of customer purchasing behavior in a coffee shop environment, designed specifically for market basket analysis and association rule mining.
+
+\begin{tcolorbox}[
+  colback=lightorange,
+  colframe=orange,
+  boxrule=2pt,
+  arc=3mm,
+  left=10pt,
+  right=10pt,
+  top=12pt,
+  bottom=12pt,
+  fonttitle=\bfseries\color{white},
+  title=Coffee Shop Dataset Overview,
+  coltitle=orange
+]
+\textbf{\color{darkgray}Transactional Data Structure:}
+\begin{itemize}
+\item \textbf{\color{orange}Dataset Dimensions:} 1000 transactions × 19 columns (1 ID + 18 product features)
+\item \textbf{\color{orange}Transaction Coverage:} Complete customer purchase history across all available products
+\item \textbf{\color{orange}Product Categories:} Beverages, baked goods, and food items
+\item \textbf{\color{orange}Data Format:} Binary indicators (0/1) for purchase presence in each transaction
+\end{itemize}
+\end{tcolorbox}
+
+\textbf{Dataset Structure Summary:}
+\begin{itemize}
+\item \textbf{Total Transactions:} 1,000 unique customer purchases
+\item \textbf{Available Items:} 18 distinct products across multiple categories
+\item \textbf{Data Format:} Binary transaction matrix suitable for association rule mining
+\item \textbf{Transaction ID:} Unique identifier for each purchase event
+\end{itemize}
+
+\textbf{Product Categories and Items:}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{>{\bfseries}p{3cm}p{11cm}}
+\toprule
+\textbf{\color{orange}Category} & \textbf{\color{orange}Products} \\
+\midrule
+\rowcolor{lightorange}
+Specialty Lattes & Latte, Hazelnut Latte, Vanilla Latte, Creamy Aren Latte, Caramel Latte, Matcha Latte \\
+\midrule
+Coffee Beverages & Cappuccino, Caramel Macchiato, Americano \\
+\midrule
+\rowcolor{lightorange}
+Baked Goods & Matcha Bun, Cookies, Croissant \\
+\midrule
+Toast Varieties & Cheese Toast, Chocolate Toast, Butter Toast, Egg Salad Toast \\
+\midrule
+\rowcolor{lightorange}
+Snacks & Fries, Crispy Chicken Nuggets \\
+\bottomrule
+\end{tabular}
+\caption{Coffee Shop Product Categories and Items}
+\end{table}
+
+This comprehensive product range enables detailed market basket analysis, revealing customer preferences, cross-selling opportunities, and purchasing pattern insights essential for business strategy development and inventory optimization.
+
+\subsection{Dataset Structure}
+
+This subsection examines the fundamental structural characteristics of both datasets, including dimensionality, data types, and organizational framework essential for subsequent analysis phases.
+
+\subsubsection{Sleep Health and Lifestyle Dataset Structure}
+
+The initial data exploration reveals the basic structural properties of the sleep health dataset, providing crucial information for preprocessing and analysis planning.
+
+\begin{lstlisting}[language=Python, caption={Sleep Health Dataset Loading and Structure Analysis}]
+df = pd.read_csv('Sleep_health_and_lifestyle_dataset.csv')
+print("\nDataset Shape", df.shape)
+print("\nColumn Names and Types:")
+print(df.dtypes)
+\end{lstlisting}
+
+The dataset loading and structural analysis code provides immediate insights into the data dimensions and variable types, forming the foundation for all subsequent analytical procedures.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{assets/dataset1Types.png}
+\caption{Dataset Shape and Data Type Information}
+\label{fig:dataset_structure}
+\end{figure}
+
+This structural analysis reveals the dataset's composition of 374 observations across 13 variables, with a mix of numerical and categorical data types that require specific preprocessing approaches for optimal machine learning performance.
+
+\subsubsection{Coffee Shop Transactions Dataset Structure}
+
+The coffee shop dataset exhibits a distinct transactional structure optimized for market basket analysis and association rule mining applications.
+\\
+\textbf{Dataset Analysis Output:}
+\begin{verbatim}
+COFFEE SHOP TRANSACTIONS DATASET
+==================================================
+Dataset shape: (1000, 19)
+Total transactions: 1000
+Total items available: 18
+Columns: ['TransactionID', 'Latte', 'Hazelnut Latte', 
+'Vanilla Latte', 'Creamy Aren Latte', 'Caramel Latte', 
+'Matcha Latte', 'Cappuccino', 'Caramel Macchiato', 
+'Americano', 'Matcha Bun', 'Cheese Toast', 
+'Chocolate Toast', 'Butter Toast', 'Cookies', 
+'Croissant', 'Egg Salad Toast', 'Fries', 
+'Crispy Chicken Nuggets']
+\end{verbatim}
+
+
+\begin{tcolorbox}[
+  colback=lightpurple,
+  colframe=purple,
+  boxrule=2pt,
+  arc=3mm,
+  left=10pt,
+  right=10pt,
+  top=12pt,
+  bottom=12pt,
+  fonttitle=\bfseries\color{white},
+  title=Structural Analysis Insights,
+  coltitle=purple
+]
+\textbf{\color{darkgray}Key Structural Characteristics:}
+\begin{itemize}
+\item \textbf{\color{purple}Binary Matrix Format:} Each transaction represented as binary vector (0/1) indicating product purchase
+\item \textbf{\color{purple}Sparse Data Structure:} Most transactions contain only subset of available products
+\item \textbf{\color{purple}Scalable Design:} Structure supports efficient association rule mining algorithms
+\item \textbf{\color{purple}Transaction Integrity:} Unique TransactionID ensures data consistency and traceability
+\end{itemize}
+\end{tcolorbox}
+
+The transactional dataset's binary matrix structure, with 1000 customer transactions spanning 18 distinct products, provides an ideal foundation for discovering frequent itemsets and association patterns that drive customer purchasing behavior and business intelligence insights.
+
+\section{Methodology and Implementation}
+
+This section presents the comprehensive analytical methodology employed across the six laboratory components, detailing the implementation approach, algorithms used, and experimental procedures for both datasets.
+
+\subsection{Lab 1: Dataset Analysis}
+
+The initial dataset analysis phase establishes the foundation for all subsequent analytical procedures through comprehensive data exploration and problem formulation.
+
+\subsubsection{Sleep Health Dataset Exploration}
+
+The primary dataset exploration begins with loading and examining the basic structure and content of the sleep health data.
+
+\begin{lstlisting}[language=Python, caption={Initial Dataset Loading and Exploration}]
+df = pd.read_csv('Sleep_health_and_lifestyle_dataset.csv')
+df.head(5)
+\end{lstlisting}
+
+The initial data exploration reveals a comprehensive dataset containing 374 observations across 13 attributes, with each row representing an individual's health and lifestyle profile. The dataset head display shows the diversity of features ranging from demographic information (Person ID, Gender, Age) to health metrics (Sleep Duration, Quality of Sleep, Heart Rate) and lifestyle factors (Physical Activity Level, Stress Level).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{assets/dfHead.png}
+\caption{Initial dataset exploration showing the first five rows with comprehensive health and lifestyle attributes}
+\label{fig:dataset_head}
+\end{figure}
+
+\subsubsection{Target Variable Analysis and Problem Formulation}
+
+A critical observation from the initial data exploration is the treatment of missing values in the Sleep Disorder column. In this dataset, \textbf{NaN values in the Sleep Disorder column represent "None"}, indicating individuals with no diagnosed sleep disorder.
+
+The Sleep Disorder column serves as our target variable for classification, containing three distinct categories:
+\begin{itemize}
+\item \textbf{NaN (None):} Individuals with no sleep disorder
+\item \textbf{Insomnia:} Individuals diagnosed with insomnia
+\item \textbf{Sleep Apnea:} Individuals diagnosed with sleep apnea
+\end{itemize}
+
+\begin{lstlisting}[language=Python, caption={Sleep Disorder Distribution Visualization}]
+ax = sns.countplot(x="Sleep Disorder", data=df, hue="Sleep Disorder", palette="Set2")
+plt.title("Number of people by type of Sleep Disorder")
+# Update legend with actual labels
+handles, _ = ax.get_legend_handles_labels()
+ax.legend(handles, ['Insomnia', 'Sleep Apnea', 'None'], title='Sleep Disorder')
+plt.show()
+\end{lstlisting}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{assets/sleepDisorderDistribution.png}
+\caption{Distribution of Sleep Disorder labels showing the prevalence of each category in the dataset}
+\label{fig:sleep_disorder_dist}
+\end{figure}
+
+\subsubsection{Problem Classification and Machine Learning Task Definition}
+
+Based on the target variable analysis, this research addresses a \textbf{multiclass classification problem}. The Sleep Disorder variable contains three distinct, mutually exclusive categories (None, Insomnia, Sleep Apnea), making this a supervised learning task where the goal is to predict the specific type of sleep disorder based on the input features.
+
+\begin{tcolorbox}[
+  colback=lightpurple,
+  colframe=purple,
+  boxrule=2pt,
+  arc=3mm,
+  left=10pt,
+  right=10pt,
+  top=12pt,
+  bottom=12pt,
+  fonttitle=\bfseries\color{white},
+  title=Machine Learning Problem Classification,
+  coltitle=purple
+]
+\textbf{\color{darkgray}Problem Type: Multiclass Classification}
+\begin{itemize}
+\item \textbf{\color{purple}Supervised Learning:} Target variable (Sleep Disorder) is known for training data
+\item \textbf{\color{purple}Categorical Output:} Three discrete classes with no inherent ordering
+\item \textbf{\color{purple}Classification Goal:} Predict sleep disorder type based on health and lifestyle features
+\end{itemize}
+\end{tcolorbox}
+
+This problem formulation guides the selection of appropriate algorithms (Decision Trees) and evaluation metrics (accuracy, precision, recall, F1-score) suitable for multiclass classification scenarios in healthcare analytics.
+\subsection{Lab 2: Exploratory Data Analysis}
+
+Exploratory Data Analysis (EDA) forms the cornerstone of understanding data characteristics, quality, and underlying patterns essential for informed model selection and feature engineering decisions.
+
+\subsubsection{Data Quality Assessment}
+
+The initial data quality evaluation reveals critical insights about data completeness, consistency, and distribution patterns across all variables.
+
+\begin{lstlisting}[language=Python, caption={Comprehensive Data Quality Assessment}]
+#Data Quality Assessment
+print("\nMissing Values:")
+missing_values = df.isnull().sum()
+print(missing_values)
+#Check for duplicate
+print(f"\nDuplicate Rows: {df.duplicated().sum()}")
+#Check unique values in categorical columns
+print("\nUnique Values in Categorical Columns:")
+categorical_cols = df.select_dtypes(include=['object']).columns
+for col in categorical_cols:
+    print(f"\n{col}: {df[col].value_counts()}")
+\end{lstlisting}
+
+The data quality assessment reveals several important characteristics:
+\begin{itemize}
+\item \textbf{Missing Values:} Only the Sleep Disorder column contains missing values (219 out of 374 records), representing individuals with no sleep disorder
+\item \textbf{Data Integrity:} No duplicate rows detected, ensuring data uniqueness
+\item \textbf{Gender Distribution:} Nearly balanced representation (189 Male, 185 Female)
+\item \textbf{Occupational Diversity:} 11 distinct professions with healthcare workers (Nurses, Doctors) being most prevalent
+\item \textbf{BMI Categories:} Predominantly Normal weight individuals (195), with Overweight (148) as the second largest group
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\subfloat[Missing Values Summary]{
+\includegraphics[width=0.45\textwidth]{assets/missing_values.png}
+\label{fig:missing_values}
+}
+\hfill
+\subfloat[Categorical Variable Distributions]{
+\includegraphics[width=0.45\textwidth]{assets/unique_values.png}
+\label{fig:categorical_dist1}
+}
+
+\subfloat[Categorical Variable Distributions]{
+\includegraphics[width=0.45\textwidth]{assets/unique_values1.png}
+\label{fig:categorical_dist2}
+}
+\hfill
+\subfloat[Categorical Variable Distributions]{
+\includegraphics[width=0.45\textwidth]{assets/unique_values2.png}
+\label{fig:categorical_dist3}
+}
+\caption{Comprehensive data quality assessment displaying missing value patterns, categorical variable distributions in a 2×2 grid layout}
+\label{fig:data_quality}
+\end{figure}
+\newpage
+\subsubsection{Distribution Analysis Through Histograms}
+
+Understanding the distribution patterns of numerical features provides insights into data normality, skewness, and potential transformation requirements for optimal model performance.
+
+\begin{lstlisting}[language=Python, caption={Histogram Generation for Numerical Features}]
+# Histograms of All Numerical Features
+# Create subplots for histograms
+fig, axes = plt.subplots(2, 4, figsize=(18, 10))
+axes = axes.flatten()
+
+for idx, feature in enumerate(numerical_features):
+    axes[idx].hist(df[feature], bins=20, color='skyblue', 
+                   edgecolor='black', alpha=0.7)
+    axes[idx].set_title(f'Distribution of {feature}', 
+                        fontsize=12, fontweight='bold')
+    axes[idx].set_xlabel(feature, fontsize=10)
+    axes[idx].set_ylabel('Frequency', fontsize=10)
+    axes[idx].grid(axis='y', alpha=0.3)
+
+# Hide the last empty subplot
+axes[7].axis('off')
+
+plt.suptitle('Histograms of All Numerical Features', 
+             fontsize=16, fontweight='bold', y=1.00)
+plt.tight_layout()
+plt.show()
+\end{lstlisting}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{assets/histograms_of_numerical_features.png}
+\caption{Histograms showing the distribution of all numerical features.}
+\label{fig:histograms}
+\end{figure}
+
+\subsubsection{Outlier Detection Using Boxplot Analysis}
+
+Boxplot visualization enables systematic identification of outliers and extreme values that may significantly impact model performance and require preprocessing attention.
+
+\begin{lstlisting}[language=Python, caption={Outlier Detection Through Boxplot Visualization}]
+# Boxplots for Outlier Detection - All Numerical Features
+# Get numerical columns (excluding Person ID)
+numerical_features = ['Age', 'Sleep Duration', 'Quality of Sleep', 
+                      'Physical Activity Level', 'Stress Level', 
+                      'Heart Rate', 'Daily Steps']
+
+# Create subplots for boxplots
+fig, axes = plt.subplots(2, 4, figsize=(18, 10))
+axes = axes.flatten()
+
+for idx, feature in enumerate(numerical_features):
+    sns.boxplot(y=df[feature], ax=axes[idx], color='skyblue')
+    axes[idx].set_title(f'Boxplot of {feature}', 
+                        fontsize=12, fontweight='bold')
+    axes[idx].set_ylabel(feature, fontsize=10)
+    axes[idx].grid(axis='y', alpha=0.3)
+
+# Hide the last empty subplot
+axes[7].axis('off')
+
+plt.suptitle('Boxplots Showing Outlier Detection for All Numerical Features', 
+             fontsize=16, fontweight='bold', y=1.00)
+plt.tight_layout()
+plt.show()
+\end{lstlisting}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{assets/outlier_detection_boxplots.png}
+\caption{Comprehensive boxplot analysis for outlier detection, revealing data quality issues and extreme values requiring preprocessing attention}
+\label{fig:boxplots}
+\end{figure}
+
+\subsubsection{Correlation Analysis and Feature Relationships}
+
+Correlation heatmap analysis reveals linear relationships between variables, guiding feature selection and multicollinearity assessment for model optimization.
+
+\begin{lstlisting}[language=Python, caption={Correlation Heatmap Generation}]
+# Heatmap Of Correlation
+plt.figure(figsize=(12, 8))
+sns.heatmap(df.corr(), annot=True, cmap="coolwarm", fmt='.2f', 
+            linewidths=0.5)
+plt.title("Correlation Heatmap")
+plt.tight_layout()
+plt.show()
+\end{lstlisting}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\textwidth]{assets/correlation_heatmap.png}
+\caption{Correlation heatmap displaying pairwise relationships between numerical features}
+\label{fig:correlation}
+\end{figure}
+
+\begin{tcolorbox}[
+  colback=lightblue,
+  colframe=accentblue,
+  boxrule=2pt,
+  arc=3mm,
+  left=10pt,
+  right=10pt,
+  top=12pt,
+  bottom=12pt,
+  fonttitle=\bfseries\color{white},
+  title=Key EDA Insights,
+  coltitle=accentblue
+]
+\textbf{\color{darkgray}Critical Findings from Correlation Analysis:}
+\begin{itemize}
+\item \textbf{\color{accentblue}Risk Factors:} Stress Level and Heart Rate increase the likelihood of sleep disorder occurrence
+\item \textbf{\color{accentblue}Protective Factors:} Sleep Duration and Quality of Sleep reduce disorder risk significantly
+\item \textbf{\color{accentblue}Secondary Protection:} Physical Activity and Daily Steps provide secondary protective effects
+\item \textbf{\color{accentblue}Multifactorial Influence:} These correlations highlight that sleep disorders are influenced by both lifestyle (stress, activity) and physiological factors (heart rate, sleep duration)
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{Lab 3: Data Preprocessing}
+
+Data preprocessing is a critical phase that transforms raw data into a clean, standardized format suitable for machine learning algorithms. This lab encompasses outlier handling, feature engineering, categorical encoding, and normalization techniques.
+
+\subsubsection{Blood Pressure Feature Engineering}
+
+The original Blood Pressure column contains combined systolic/diastolic readings in "XXX/YY" format, requiring separation into individual numerical features for improved analytical precision.
+
+\begin{lstlisting}[language=Python, caption={Blood Pressure Parsing and Feature Creation}]
+# Parse Blood Pressure into Systolic and Diastolic
+df[['Systolic BP', 'Diastolic BP']] = df['Blood Pressure'].str.split('/', expand=True).astype(int)
+df.drop('Blood Pressure', axis=1, inplace=True)
+\end{lstlisting}
+
+This feature engineering step converts one composite text field into two separate numerical features (Systolic BP and Diastolic BP), enabling individual analysis of blood pressure components and improving model interpretability.
+
+\subsubsection{Outlier Detection and Handling}
+
+Before normalization, outliers are identified and handled using the Interquartile Range (IQR) method to prevent extreme values from skewing the data distribution and model performance.
+
+\begin{lstlisting}[language=Python, caption={IQR-Based Outlier Handling Implementation}]
+# Handle outliers using IQR method for numerical features
+for col in numerical_features:
+    Q1 = df[col].quantile(0.25)
+    Q3 = df[col].quantile(0.75)
+    IQR = Q3 - Q1
+    lower_bound = Q1 - 1.5 * IQR
+    upper_bound = Q3 + 1.5 * IQR
+    df[col] = df[col].clip(lower=lower_bound, upper=upper_bound)
+\end{lstlisting}
+
+The IQR method defines outliers as values falling outside the range [Q1 - 1.5×IQR, Q3 + 1.5×IQR]. Rather than removing outliers, the clipping approach preserves all data points while constraining extreme values to the boundary limits, maintaining dataset integrity while reducing noise.
+
+\subsubsection{Feature Scaling and Encoding}
+
+Categorical variables require numerical encoding for machine learning algorithms, while numerical features need standardization to ensure equal contribution to distance-based calculations.
+
+\begin{lstlisting}[language=Python, caption={Categorical Encoding using Label Encoder}]
+# Use LabelEncoder to convert categorical columns to numbers
+le = LabelEncoder()
+categorical_cols = df.select_dtypes(include=['object']).columns
+for col in categorical_cols:
+    df[col] = le.fit_transform(df[col])
+\end{lstlisting}
+
+LabelEncoder transforms categorical variables (Gender, Occupation, BMI Category, Sleep Disorder) into numerical representations, enabling their use in mathematical algorithms while preserving categorical relationships.
+
+\subsubsection{StandardScaler Normalization}
+
+StandardScaler normalization ensures all numerical features contribute equally to machine learning algorithms by transforming them to have zero mean and unit variance.
+
+\begin{lstlisting}[language=Python, caption={StandardScaler Implementation}]
+# StandardScaler Normalization
+numerical_features = ['Age', 'Sleep Duration', 'Quality of Sleep', 'Physical Activity Level', 
+                      'Stress Level', 'Heart Rate', 'Daily Steps', 'Systolic BP', 'Diastolic BP']
+scaler = StandardScaler()
+df[numerical_features] = scaler.fit_transform(df[numerical_features])
+print("Normalized dataset (first 3 rows):")
+df.head(3)
+\end{lstlisting}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{assets/normalized_dataset.png}
+\caption{Normalized dataset showing standardized numerical features with zero mean and unit variance}
+\label{fig:normalized_dataset}
+\end{figure}
+
+StandardScaler applies the transformation: $z = \frac{x - \mu}{\sigma}$ where $\mu$ is the feature mean and $\sigma$ is the standard deviation. This ensures all features operate on the same scale, preventing features with larger ranges from dominating the learning process.
+
+\subsubsection{Similarity Measures Analysis}
+
+Three similarity metrics were implemented to understand data relationships and validate preprocessing effectiveness through geometric and statistical perspectives.
+
+\begin{lstlisting}[language=Python, caption={Cosine Similarity Implementation}]
+# 1. Cosine Similarity: Measures angle between feature vectors
+sample_size = 5
+sample_data = df.head(sample_size)
+cosine_sim_matrix = cosine_similarity(sample_data)
+print(pd.DataFrame(cosine_sim_matrix))
+\end{lstlisting}
+
+Cosine similarity measures the cosine of the angle between two feature vectors, providing insight into directional similarity regardless of magnitude. Values close to 1 indicate high similarity in feature patterns.
+
+\begin{lstlisting}[language=Python, caption={Jaccard Similarity for Binary Features}]
+# 2. Jaccard Similarity: Measures overlap for binary features
+for col in numerical_features:
+    median_val = sample_data[col].median()
+    sample_data_binary[col] = (sample_data[col] > median_val).astype(int)
+
+def jaccard_similarity(set1, set2):
+    intersection = len(set(set1) & set(set2))
+    union = len(set(set1) | set(set2))
+    if union == 0:
+        return 0
+    return intersection / union
+\end{lstlisting}
+
+Jaccard similarity converts continuous features to binary (above/below median) and measures set overlap using the formula: $J(A,B) = \frac{|A \cap B|}{|A \cup B|}$. This provides insight into feature pattern similarities from a set-theoretic perspective.
+
+\begin{lstlisting}[language=Python, caption={Euclidean Distance Calculation}]
+# 3. Euclidean Distance: Straight-line distance in feature space
+euclidean_distances = pdist(sample_data, metric='euclidean')
+euclidean_matrix = squareform(euclidean_distances)
+\end{lstlisting}
+
+Euclidean distance measures geometric distance between data points in multidimensional space: $d(p,q) = \sqrt{\sum_{i=1}^{n}(p_i-q_i)^2}$. Smaller distances indicate higher similarity in the standardized feature space.
+
+\begin{figure}[htbp]
+\centering
+\subfloat[Cosine Similarity Matrix]{\includegraphics[width=0.32\textwidth]{assets/cosine_similarity.png}} \hfill
+\subfloat[Jaccard Similarity Matrix]{\includegraphics[width=0.32\textwidth]{assets/jaccard_similarity.png}} \hfill
+\subfloat[Euclidean Distance Matrix]{\includegraphics[width=0.32\textwidth]{assets/euclidean_distance.png}}
+\caption{Comparison of similarity measures on preprocessed data: (a) Cosine similarity showing directional relationships, (b) Jaccard similarity for binary feature patterns, (c) Euclidean distance in standardized space}
+\label{fig:similarity_measures}
+\end{figure}
+
+\begin{tcolorbox}[
+  colback=lightgreen,
+  colframe=emerald,
+  boxrule=2pt,
+  arc=3mm,
+  left=10pt,
+  right=10pt,
+  top=12pt,
+  bottom=12pt,
+  fonttitle=\bfseries\color{white},
+  title=Data Preprocessing Impact,
+  coltitle=emerald
+]
+\textbf{\color{darkgray}Key Preprocessing Achievements:}
+\begin{itemize}
+\item \textbf{\color{emerald}Feature Engineering:} Blood pressure split improved granularity of cardiovascular metrics
+\item \textbf{\color{emerald}Outlier Management:} IQR clipping preserved data integrity while reducing noise
+\item \textbf{\color{emerald}Categorical Encoding:} LabelEncoder enabled algorithmic processing of non-numerical features
+\item \textbf{\color{emerald}Standardization:} StandardScaler ensured equal feature contribution to model learning
+\item \textbf{\color{emerald}Similarity Validation:} Multiple metrics confirmed preprocessing effectiveness and data quality
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{Lab 4: Classification using Decision Trees}
+
+Decision tree algorithms provide interpretable classification models through hierarchical decision-making processes. This lab compares two fundamental splitting criteria—Entropy (Information Gain) and Gini Index—for multiclass sleep disorder prediction.
+
+\subsubsection{Train-Test Split and Model Setup}
+
+A stratified train-test split ensures balanced representation of all sleep disorder classes in both training and testing datasets, maintaining the original class distribution.
+
+\begin{lstlisting}[language=Python, caption={Stratified Train-Test Split Implementation}]
+# Train-Test Split with Stratified Sampling
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, 
+    test_size=0.2, 
+    random_state=42, 
+    stratify=y  # Stratified sampling
+)
+\end{lstlisting}
+
+Stratified sampling with 80\% training and 20\% testing data ensures each sleep disorder class (Insomnia, Sleep Apnea, None) maintains proportional representation, preventing class imbalance issues during model evaluation.
+
+\subsubsection{Decision Tree with Entropy (Information Gain)}
+
+Entropy-based decision trees use information gain to select optimal splitting features, maximizing information content reduction at each node through the entropy criterion.
+
+\begin{lstlisting}[language=Python, caption={Decision Tree with Entropy Implementation}]
+# Decision Tree with Entropy (Information Gain)
+dt_entropy = DecisionTreeClassifier(
+    criterion='entropy',  # Use entropy for Information Gain
+    random_state=42,
+    max_depth=10  # Limit depth to prevent overfitting
+)
+
+# Train the model
+dt_entropy.fit(X_train, y_train)
+
+# Make predictions
+y_pred_entropy = dt_entropy.predict(X_test)
+
+# Calculate accuracy
+accuracy_entropy = accuracy_score(y_test, y_pred_entropy)
+
+# 5-Fold Cross-Validation
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+cv_scores_entropy = cross_val_score(dt_entropy, X, y, cv=cv, scoring='accuracy')
+\end{lstlisting}
+
+The entropy criterion calculates information gain using: $\text{Entropy}(S) = -\sum_{i=1}^{c} p_i \log_2(p_i)$ where $p_i$ is the proportion of samples belonging to class $i$. This measure penalizes impurity more heavily than Gini, often resulting in more balanced trees.
+
+\subsubsection{Decision Tree with Gini Index}
+
+Gini-based decision trees employ the Gini impurity measure for node splitting decisions, providing computationally efficient classification with different splitting behavior compared to entropy.
+
+\begin{lstlisting}[language=Python, caption={Decision Tree with Gini Index Implementation}]
+# Decision Tree with Gini Index
+dt_gini = DecisionTreeClassifier(
+    criterion='gini',  # Use Gini Index
+    random_state=42,
+    max_depth=10  # Limit depth to prevent overfitting
+)
+
+# Train the model
+dt_gini.fit(X_train, y_train)
+
+# Make predictions
+y_pred_gini = dt_gini.predict(X_test)
+
+# Calculate accuracy
+accuracy_gini = accuracy_score(y_test, y_pred_gini)
+
+# 5-Fold Cross-Validation
+cv_scores_gini = cross_val_score(dt_gini, X, y, cv=cv, scoring='accuracy')
+\end{lstlisting}
+
+The Gini impurity is calculated as: $\text{Gini}(S) = 1 - \sum_{i=1}^{c} p_i^2$ where $p_i$ represents class proportions. Gini tends to be computationally faster and often produces trees biased toward frequent classes.
+
+\subsubsection{Entropy vs. Gini: A Comparison}
+
+Two splitting criteria were evaluated to determine optimal node purity measures for sleep disorder classification:
+
+\begin{itemize}
+\item \textbf{Entropy:} $-\sum p_i \log_2(p_i)$ — Information gain-based, penalizes impurity more heavily
+\item \textbf{Gini:} $1 - \sum p_i^2$ — Impurity-based, computationally simpler
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\subfloat[Classification Report - Entropy Criterion]{\includegraphics[width=0.48\textwidth]{assets/dt_entropy_report.png}} \hfill
+\subfloat[Classification Report - Gini Criterion]{\includegraphics[width=0.48\textwidth]{assets/dt_gini_report.png}}
+\caption{Performance comparison of Decision Tree splitting criteria showing classification reports for both entropy and Gini-based models}
+\label{fig:dt_classification_reports}
+\end{figure}
+
+\subsubsection{Decision Tree Performance Metrics}
+
+\begin{table}[htbp]
+\centering
+\caption{Decision Tree Performance Comparison}
+\label{tab:dt_performance}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{Entropy (Information Gain)} & \textbf{Gini Index} \\
+\midrule
+Test Set Accuracy & 92.00\% & 93.33\% \\
+Mean CV Accuracy & 89.65\% & 89.11\% \\
+CV Standard Deviation & ±0.0426 & ±0.0351 \\
+Macro Avg F1-Score & 0.90 & 0.91 \\
+Weighted Avg F1-Score & 0.92 & 0.93 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Analysis of Classification Results}
+
+The comparative analysis reveals nuanced performance differences between the two splitting criteria:
+
+\begin{tcolorbox}[
+  colback=lightorange,
+  colframe=orange,
+  boxrule=2pt,
+  arc=3mm,
+  left=10pt,
+  right=10pt,
+  top=12pt,
+  bottom=12pt,
+  fonttitle=\bfseries\color{white},
+  title=Decision Tree Performance Analysis,
+  coltitle=orange
+]
+\textbf{\color{darkgray}Key Performance Insights:}
+\begin{itemize}
+\item \textbf{\color{orange}Superior Test Performance:} Gini Index achieved higher test accuracy (93.33\% vs 92.00\%)
+\item \textbf{\color{orange}Cross-Validation Stability:} Entropy showed slightly higher mean CV accuracy with greater variance
+\item \textbf{\color{orange}Class-Specific Performance:} Both models excelled at identifying "None" class (93-95\% recall)
+\item \textbf{\color{orange}Balanced Classification:} Gini demonstrated more balanced precision-recall across all classes
+\item \textbf{\color{orange}Clinical Relevance:} High recall for disorder detection supports medical screening applications
+\end{itemize}
+\end{tcolorbox}
+
+\subsubsection{Confusion Matrix Analysis}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\textwidth]{assets/confusion_matrix.png}
+
+\caption{Confusion matrices comparing decision tree performance: (a) Entropy-based model showing classification patterns, (b) Gini-based model demonstrating improved classification accuracy}
+\label{fig:confusion_matrices}
+\end{figure}
+
+The confusion matrices reveal that both models demonstrate strong classification capabilities with minimal misclassification errors. The Gini-based model shows slightly better discrimination between sleep disorder classes, particularly in reducing false negatives for disorder detection.
+
+\subsubsection{Decision Tree Visualizations}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{assets/decision_tree_entropy.png}
+\caption{Decision tree structure visualizations: Entropy-based tree showing information gain splitting decisions}
+\label{fig:decision_trees_entropy}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{assets/decision_tree_gini.png}
+\caption{Decision tree structure visualizations: Gini-based tree demonstrating impurity-based node divisions}
+\label{fig:decision_trees_gini}
+\end{figure}
+
+The decision tree visualizations illustrate how different splitting criteria (Entropy and Gini) lead to distinct decision pathways in predicting sleep disorders. 
+In both models, \textbf{BMI Category} emerged as the most influential factor, serving as the root node and highlighting its strong association with sleep apnea. 
+Features such as \textbf{Sleep Duration}, \textbf{Heart Rate}, and \textbf{Physical Activity Level} were also found to play significant roles in distinguishing between sleep disorder types. 
+
+\subsection{Lab 5: Clustering Analysis}
+
+Unsupervised learning through clustering analysis reveals hidden patterns and natural groupings within the sleep health data without using disorder labels. This lab implements K-Means clustering with optimization techniques and hierarchical clustering for comprehensive pattern discovery.
+
+\subsubsection{K-Means Clustering }
+\textbf{Elbow Method:}
+The Elbow Method provides a systematic approach to determine the optimal number of clusters by analyzing the Within-Cluster Sum of Squares (WCSS) reduction as the number of clusters increases.
+
+\begin{lstlisting}[language=Python, caption={Elbow Method Implementation for Optimal K}]
+# K-Means Clustering - Elbow Method
+K_range = range(1, 11)
+wcss = []  # Within-Cluster Sum of Squares
+
+print("Calculating WCSS for different K values...")
+for k in K_range:
+    kmeans = KMeans(n_clusters=k, random_state=42, n_init=10)
+    kmeans.fit(X)
+    wcss.append(kmeans.inertia_)  # inertia_ is the WCSS
+    print(f"K={k}: WCSS = {kmeans.inertia_:.2f}")
+
+# Plot the Elbow Method
+plt.figure(figsize=(10, 6))
+plt.plot(K_range, wcss, 'bo-', linewidth=2, markersize=8)
+plt.title('Elbow Method for Optimal K in K-Means Clustering', fontsize=14, fontweight='bold')
+plt.xlabel('Number of Clusters (K)', fontsize=12)
+plt.ylabel('Within-Cluster Sum of Squares (WCSS)', fontsize=12)
+\end{lstlisting}
+
+The WCSS measures the sum of squared distances from each data point to its cluster centroid. A dramatic decrease indicates significant improvement in clustering quality, while gradual reduction suggests diminishing returns.
+
+\textbf{Silhouette Score:}
+
+Silhouette analysis evaluates clustering quality by measuring how well-separated the clusters are, providing a complementary perspective to the Elbow Method for optimal cluster selection.
+
+\begin{lstlisting}[language=Python, caption={Silhouette Score Analysis Implementation}]
+# Silhouette Score Analysis for K-Means Clustering
+K_range_silhouette = range(2, 11)  # Silhouette score requires at least 2 clusters
+silhouette_scores = []
+
+print("Calculating Silhouette Scores for different K values...")
+for k in K_range_silhouette:
+    kmeans = KMeans(n_clusters=k, random_state=42, n_init=10)
+    cluster_labels = kmeans.fit_predict(X)
+    silhouette_avg = silhouette_score(X, cluster_labels)
+    silhouette_scores.append(silhouette_avg)
+    print(f"K={k}: Silhouette Score = {silhouette_avg:.4f}")
+
+# Plot Silhouette Scores
+plt.figure(figsize=(10, 6))
+plt.plot(K_range_silhouette, silhouette_scores, 'ro-', linewidth=2, markersize=8, color='red')
+plt.title('Silhouette Score Analysis for K-Means Clustering', fontsize=14, fontweight='bold')
+plt.xlabel('Number of Clusters (K)', fontsize=12)
+plt.ylabel('Silhouette Score', fontsize=12)
+\end{lstlisting}
+
+Silhouette scores range from -1 to 1, where values close to 1 indicate well-separated clusters, values near 0 suggest overlapping clusters, and negative values indicate potential misclassification.
+
+\begin{figure}[htbp]
+\centering
+\subfloat[Elbow Method Analysis]{\includegraphics[width=0.48\textwidth]{assets/elbow_method.png}} \hfill
+\subfloat[Silhouette Score Analysis]{\includegraphics[width=0.48\textwidth]{assets/silhouette_scores.png}}
+\caption{K-Means optimization metrics: (a) Elbow method showing WCSS reduction with visible elbow around K=3, (b) Silhouette scores demonstrating cluster separation quality across different K values}
+\label{fig:kmeans_optimization}
+\end{figure}
+
+\textbf{Elbow Method Analysis}
+
+The Elbow Method graph demonstrates how the Within-Cluster Sum of Squares (WCSS) decreases as the number of clusters (K) increases. A steep decline in WCSS indicates that adding clusters significantly improves how well the data points fit within their assigned clusters, while a gradual flattening of the curve suggests diminishing returns.
+
+In the analysis, WCSS drops sharply between K = 1 ($\approx$ 7707) and K = 2 ($\approx$ 4044). After K = 2, the slope of the curve becomes much less steep, and the improvement from K = 2 to K = 3 or higher is comparatively smaller. This visible "elbow" around K = 2 indicates that two clusters can effectively capture the major structural divisions within the dataset.
+
+However, since the sleep disorder dataset contains three actual classes—namely No Disorder, Insomnia, and Sleep Apnea—selecting K = 3 allows the clustering to align more closely with the real-world class distribution. While K = 2 may represent the most significant division between healthy and disordered individuals, K = 3 provides a more meaningful interpretation that distinguishes between the two distinct types of sleep disorders present in the dataset.
+
+\textbf{Silhouette Score Analysis}
+
+The silhouette analysis reveals an interesting trend where scores continuously improve from K = 2 (0.4509) to K = 10 (0.6557), with the highest score achieved at K = 10. However, this increasing trend suggests that while more clusters improve separation mathematically, they may not provide meaningful clinical interpretations.
+
+The progressive improvement in silhouette scores indicates that smaller, more homogeneous clusters achieve better separation, but this comes at the cost of interpretability. More clusters improve separation but risk overfitting to minor variations in the data rather than capturing genuine health patterns. For practical healthcare applications, K = 3 provides the optimal balance between statistical clustering quality and clinical meaningfulness.
+
+
+\subsubsection{2D Cluster Visualization Analysis}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{assets/kmeans_2d_visualization.png}
+\caption{2D visualization of K-Means clusters using PCA dimensionality reduction, showing natural groupings in the sleep health data with cluster centroids marked}
+\label{fig:kmeans_2d}
+\end{figure}
+
+The 2D visualization using Principal Component Analysis (PCA) reveals the spatial distribution of clusters within the reduced feature space. The visualization demonstrates clear separation between clusters, with centroids strategically positioned to minimize within-cluster variance. The clustering patterns suggest that sleep health characteristics naturally group individuals based on their physiological and lifestyle profiles, providing insights into distinct health phenotypes within the population.
+
+\subsubsection{Hierarchical Clustering}
+
+Hierarchical clustering provides an alternative unsupervised approach that creates a tree-like structure showing the relationships between data points and how clusters are formed through agglomerative (bottom-up) processes.
+
+\begin{lstlisting}[language=Python, caption={Hierarchical Clustering Implementation}]
+# Hierarchical Clustering - Create Dendrogram
+sample_size = min(374, len(X))  # Use full dataset for analysis
+sample_indices = np.random.choice(len(X), sample_size, replace=False)
+X_sample = X.iloc[sample_indices]
+
+# Calculate linkage matrix using Ward method
+linkage_matrix = linkage(X_sample, method='ward')
+
+# Create dendrogram
+plt.figure(figsize=(15, 8))
+dendrogram_plot = dendrogram(
+    linkage_matrix,
+    truncate_mode='level',  # Truncate for better readability
+    p=10,  # Show only top 10 levels
+    leaf_rotation=90,
+    leaf_font_size=10,
+    show_leaf_counts=True
+)
+\end{lstlisting}
+
+The Ward linkage method minimizes within-cluster variance when merging clusters, making it particularly suitable for identifying compact, spherical clusters that align well with health-related groupings.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{assets/dendrogram_hierarchical.png}
+\caption{Dendrogram showing hierarchical relationships between data points using Ward linkage method, revealing the natural clustering structure in sleep health data}
+\label{fig:dendrogram}
+\end{figure}
+
+The dendrogram visualization illustrates the hierarchical structure where the height of each horizontal line represents the distance between clusters when they are merged. Large gaps in height suggest natural breakpoints for determining the optimal number of clusters. The Ward method's focus on minimizing within-cluster variance ensures that merged clusters maintain homogeneity in health characteristics.
+
+
+
+% Add your report content here
+
+\subsection{Lab 6: Mining Frequent Itemsets and Association Rules}
+
+Association rule mining is a fundamental technique in data mining used to discover relationships between different items in large datasets. This laboratory session focuses on implementing the FP-Growth (Frequent Pattern Growth) algorithm to identify frequent itemsets and generate meaningful association rules from transactional data.
+
+
+\subsubsection{Association Rules}
+Association rules identify relationships between items in the form "If X, then Y" (X → Y), where:
+\begin{itemize}
+    \item \textbf{Antecedent (X)}: The condition or left-hand side of the rule
+    \item \textbf{Consequent (Y)}: The result or right-hand side of the rule
+\end{itemize}
+
+\textbf{Key Metrics}
+\begin{itemize}
+    \item \textbf{Support}: Frequency of itemset occurrence in the dataset
+    \item \textbf{Confidence}: Probability of consequent given antecedent
+    \item \textbf{Lift}: Ratio of observed support to expected support under independence
+\end{itemize}
+
+
+
+\subsubsection{Dataset}
+
+For this analysis, we utilize the Coffee Shop Transactions dataset containing binary indicators for various menu items purchased in each transaction. The dataset structure includes:
+
+\begin{tcolorbox}[colback=accentblue!10, colframe=accentblue!50!black, title=Dataset Characteristics]
+\begin{itemize}
+    \item \textbf{Transactions}: 1,000 customer purchases
+    \item \textbf{Items}: 18 different menu items (Drinks, food, pastries)
+    \item \textbf{Format}: Binary matrix (1 = purchased, 0 = not purchased)
+\end{itemize}
+\end{tcolorbox}
+
+\subsubsection{Implementation}
+
+\textbf{FP-Growth Implementation}
+\begin{lstlisting}[language=Python, caption=FP-Growth Algorithm Execution]
+# Set minimum support threshold
+min_support = 0.01  # 1% minimum support
+
+# Apply FP-Growth algorithm to find frequent itemsets
+frequent_itemsets = fpgrowth(coffee_df, 
+                           min_support=min_support, 
+                           use_colnames=True)
+
+# Display results
+print(f"Total frequent itemsets found: {len(frequent_itemsets)}")
+print("\nTop 10 frequent itemsets:")
+frequent_itemsets_sorted = frequent_itemsets.sort_values('support', 
+                                                       ascending=False)
+print(frequent_itemsets_sorted.head(10))
+\end{lstlisting}
+
+\textbf{Association Rules Generation}
+\begin{lstlisting}[language=Python, caption=Association Rules Mining]
+# Generate association rules from frequent itemsets
+print("ASSOCIATION RULES GENERATION")
+print("=" * 50)
+
+# Set minimum confidence threshold
+min_confidence = 0.2  
+print(f"Minimum confidence threshold: {min_confidence} ({min_confidence*100}%)")
+# Generate association rules
+rules = association_rules(frequent_itemsets, metric="confidence", min_threshold=min_confidence)
+print(f"\nTotal association rules generated: {len(rules)}")
+print(rules[['antecedents', 'consequents', 'antecedent support','consequent support','support', 'confidence','lift']].head(len(rules)).to_string(index=False))
+\end{lstlisting}
+
+\textbf{Association Rules Analysis}
+A total of \textbf{15 association rules} were generated with minimum confidence of 20\%. The top association rules demonstrate strong purchasing patterns:
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=.5\textwidth]{assets/10freqItemset.png}
+    \caption{Frequent Itemsets}
+    \label{fig:frequent_itemset}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\textwidth]{assets/association_rules.png}
+    \caption{Association Rules Visualization: Support vs Confidence with Lift Coloring}
+    \label{fig:association_rules}
+\end{figure}
+
+\textbf{Pattern Interpretation}
+
+\begin{tcolorbox}[colback=ruetblue!10, colframe=ruetblue!50!black, title=Key Insights]
+\begin{itemize}
+    \item \textbf{Food + Beverage Combinations}: Customers purchasing fries and chicken nuggets show strong tendency to also order specialty lattes
+    \item \textbf{Premium Beverage Clustering}: Hazelnut Latte and Caramel Macchiato frequently appear together with food items
+    \item \textbf{Complementary Items}: High lift values (\>1.8) indicate genuine purchasing associations beyond random occurrence
+    \item \textbf{Cross-Category Patterns}: Strong relationships exist between food items and specialty beverages
+\end{itemize}
+\end{tcolorbox}
+
+\subsubsection{Business Recommendations}
+
+Based on the association rules analysis, the following strategic recommendations are proposed:
+
+\textbf{Product Bundling Strategies:}
+\begin{itemize}
+    \item \textbf{Combo Meals}: Create "Snack \& Latte" bundles featuring fries + chicken nuggets + specialty latte
+    \item \textbf{Premium Beverage Pairs}: Offer discounts for customers ordering multiple specialty lattes
+    \item \textbf{Food-Beverage Packages}: Design targeted promotions linking high-lift item combinations
+\end{itemize}
+
+\textbf{Cross-Selling Initiatives:}
+\begin{itemize}
+    \item \textbf{Point-of-Sale Recommendations:}: Suggest complementary items based on association rules
+    \item \textbf{Staff Training}: Educate staff on high-confidence item associations for upselling
+    \item \textbf{Menu Positioning}: Place frequently associated items in close proximity
+\end{itemize}
+
+\textbf{Inventory and Pricing Optimization:}
+\begin{itemize}
+    \item \textbf{Stock Management}: Ensure availability of items in high-confidence rules
+    \item \textbf{Dynamic Pricing}: Adjust pricing strategies for strongly associated item sets
+    \item \textbf{Promotional Timing}: Coordinate promotions for associated items simultaneously
+\end{itemize}
+
+\section{Conclusion}
+
+This comprehensive data mining project successfully demonstrates the application of fundamental data mining techniques across six laboratory sessions, providing valuable insights into dataset analysis, exploratory data analysis, preprocessing, classification, clustering, and association rule mining. Through systematic implementation and analysis, we have achieved significant understanding of data mining methodologies and their practical applications.
+
+\subsection{Key Achievements and Findings}
+
+\subsubsection{Technical Accomplishments}
+\begin{itemize}
+    \item \textbf{Dataset Analysis}: Successfully analyzed two diverse datasets (Sleep Health, Coffee Shop Transactions) with comprehensive attribute examination and statistical profiling
+    \item \textbf{Exploratory Data Analysis}: Implemented robust visualization techniques revealing critical patterns, correlations, and data distributions across multiple domains
+    \item \textbf{Data Preprocessing}: Applied advanced preprocessing techniques including outlier detection using IQR method, feature engineering, and similarity measure calculations
+    \item \textbf{Classification Performance}: Achieved 92-93\% accuracy using Decision Tree algorithms with both Entropy and Gini criteria, demonstrating effective predictive modeling
+    \item \textbf{Clustering Analysis}: Successfully implemented K-means and Hierarchical clustering with optimal cluster determination using Elbow method and Silhouette analysis
+    \item \textbf{Association Rule Mining}: Discovered 173 frequent itemsets and generated 15 meaningful association rules using FP-Growth algorithm, providing actionable business insights
+\end{itemize}
+
+\subsubsection{Methodological Insights}
+\begin{tcolorbox}[colback=accentblue!10, colframe=accentblue!50!black, title=Core Learning Outcomes]
+\begin{itemize}
+    \item \textbf{Algorithm Comparison}: Understanding trade-offs between different algorithms (e.g., Entropy vs Gini in Decision Trees)
+    \item \textbf{Parameter Optimization}: Mastery of hyperparameter tuning for improved model performance
+    \item \textbf{Evaluation Metrics}: Comprehensive understanding of various performance metrics and their appropriate applications
+    \item \textbf{Domain Application}: Successful translation of technical findings into practical business recommendations
+\end{itemize}
+\end{tcolorbox}
+
+\subsubsection{Business Value Generation}
+The project demonstrated significant practical value through:
+\begin{itemize}
+    \item \textbf{Healthcare Insights}: Sleep disorder prediction models with 92\% accuracy for early intervention strategies
+    \item \textbf{Retail Analytics}: Customer behavior analysis revealing purchasing patterns and cross-selling opportunities
+    \item \textbf{Market Basket Analysis}: Association rules providing specific product bundling recommendations with quantified lift metrics
+    \item \textbf{Operational Optimization}: Data-driven strategies for inventory management, pricing, and promotional activities
+\end{itemize}
+
+\subsection{Points for Improvement and Future Enhancements}
+
+\subsubsection{Technical Limitations and Improvements}
+
+\begin{tcolorbox}[colback=orange!10, colframe=orange!50!black, title=Areas for Technical Enhancement]
+
+\textbf{1. Algorithm Diversification}
+\begin{itemize}
+    \item \textbf{Current Limitation}: Limited to basic algorithms (Decision Trees, K-means, FP-Growth)
+    \item \textbf{Improvement}: Incorporate advanced techniques like Random Forest, SVM, Neural Networks, and DBSCAN clustering
+    \item \textbf{Benefit}: Enhanced predictive accuracy and pattern discovery capabilities
+\end{itemize}
+
+\textbf{2. Feature Engineering Enhancement}
+\begin{itemize}
+    \item \textbf{Current Limitation}: Basic feature selection and transformation
+    \item \textbf{Improvement}: Implement advanced feature engineering techniques including PCA, feature interaction terms, and automated feature selection
+    \item \textbf{Benefit}: Improved model performance and reduced dimensionality issues
+\end{itemize}
+
+\end{tcolorbox}
+
+\subsubsection{Data Quality and Preprocessing Enhancements}
+
+\textbf{Outlier Detection Sophistication}
+\begin{itemize}
+    \item \textbf{Current Method}: IQR-based outlier detection
+    \item \textbf{Enhanced Approach}: Implement multiple outlier detection methods
+    \item \textbf{Advantage}: More nuanced understanding of data anomalies and their business significance
+\end{itemize}
+
+\textbf{Data Validation Framework}
+\begin{itemize}
+    \item \textbf{Current Gap}: Limited data quality assessment
+    \item \textbf{Improvement}: Implement comprehensive data validation pipelines with automated quality checks
+    \item \textbf{Benefit}: Ensured data integrity throughout the analysis pipeline
+\end{itemize}
+
+
+\subsubsection{Advanced Analytics Integration}
+
+\textbf{Deep Learning Applications:}
+\begin{itemize}
+    \item \textbf{Opportunity}: Integration of deep learning models for complex pattern recognition
+    \item \textbf{Applications}: Neural networks for sleep disorder prediction, deep clustering for customer segmentation
+    \item \textbf{Expected Outcome}: Enhanced accuracy in complex, non-linear pattern detection
+\end{itemize}
+
+\textbf{Time Series Analysis:}
+\begin{itemize}
+    \item \textbf{Current Gap}: Static analysis without temporal considerations
+    \item \textbf{Enhancement}: Incorporate time series analysis for trend detection and forecasting
+    \item \textbf{Business Impact}: Predictive insights for inventory planning and demand forecasting
+\end{itemize}
+
+\textbf{Ensemble Methods:}
+\begin{itemize}
+    \item \textbf{Current Approach}: Individual algorithm implementation
+    \item \textbf{Advanced Strategy}: Combine multiple algorithms using ensemble techniques (bagging, boosting, stacking)
+    \item \textbf{Advantage}: Improved robustness and predictive performance
+\end{itemize}
+
+\subsection{Recommendations for Future Research}
+
+\subsubsection{Domain-Specific Enhancements}
+
+\textbf{Healthcare Analytics}
+\begin{itemize}
+    \item Implement specialized medical data mining techniques
+    \item Integrate with clinical decision support systems
+    \item Develop personalized treatment recommendation engines
+    \item Ensure compliance with healthcare data privacy regulations (HIPAA)
+\end{itemize}
+
+\textbf{Retail Intelligence}
+\begin{itemize}
+    \item Real-time recommendation systems implementation
+    \item Customer lifetime value prediction models
+    \item Dynamic pricing optimization algorithms
+    \item Customer behavior analysis
+\end{itemize}
+
+
+\subsection{Final Remarks}
+
+This data mining project has successfully demonstrated the practical application of fundamental data mining techniques across diverse domains. The comprehensive analysis spanning six laboratory sessions has provided valuable insights into the entire data mining pipeline, from initial data exploration to advanced pattern discovery and business intelligence generation.
+
+The project's strength lies in its systematic approach to implementing multiple data mining techniques, generating actionable insights, and providing concrete business recommendations. The achieved results, including 92-93\% classification accuracy, optimal clustering solutions, and meaningful association rules, validate the effectiveness of the applied methodologies.
+
+However, the identified areas for improvement present exciting opportunities for future enhancement. By addressing technical limitations, improving scalability, and integrating advanced analytics capabilities, future iterations of this project can deliver even greater value and insights.
+
+The foundation established through this comprehensive data mining analysis serves as a robust platform for continued research and development in the field of data science and business intelligence. The methodologies, insights, and recommendations presented in this report contribute to the growing body of knowledge in applied data mining and demonstrate the transformative potential of data-driven decision making in modern business environments.
+
+\begin{tcolorbox}[colback=ruetblue!10, colframe=ruetblue!50!black, title=Project Impact Summary]
+\textbf{Technical Achievement}: Successfully implemented and evaluated 6 core data mining techniques with quantified performance metrics
+
+\textbf{Business Value}: Generated actionable insights worth implementing in healthcare, retail, and hospitality industries
+
+\textbf{Educational Outcome}: Comprehensive understanding of the complete data mining pipeline from data collection to business intelligence
+
+\textbf{Future Potential}: Established foundation for advanced analytics and scalable data mining solutions
+\end{tcolorbox}
+
+\end{document}
